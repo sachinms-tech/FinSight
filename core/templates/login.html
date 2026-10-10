@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FinSight</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(7, 12, 30, 0.90),
+                    rgba(10, 16, 40, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+
+        /* MAIN LOGIN CARD */
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            overflow: hidden;
+
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+        }
+
+
+        /* LEFT SECTION */
+
+        .welcome-section {
+            padding: 60px 50px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                rgba(124, 58, 237, 0.90),
+                rgba(37, 99, 235, 0.80)
+            );
+        }
+
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 55px;
+        }
+
+
+        .logo span {
+            color: #ddd6fe;
+        }
+
+
+        .welcome-section h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+
+        .welcome-section p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #e0e7ff;
+        }
+
+
+        .welcome-features {
+            margin-top: 35px;
+            list-style: none;
+        }
+
+
+        .welcome-features li {
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+
+        /* RIGHT SECTION */
+
+        .form-section {
+            padding: 60px 50px;
+            background: rgba(10, 16, 40, 0.85);
+        }
+
+
+        .form-section h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+
+        /* MESSAGES */
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fecaca;
+        }
+
+        .message.success {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #bbf7d0;
+        }
+
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+
+        input {
+            width: 100%;
+            padding: 16px;
+
+            border-radius: 10px;
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            background: rgba(255, 255, 255, 0.07);
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        input:focus {
+            border-color: #8b5cf6;
+
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+        }
+
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+
+        /* FORGOT PASSWORD */
+
+        .forgot-password {
+            display: block;
+
+            text-align: right;
+
+            margin-top: -8px;
+            margin-bottom: 20px;
+
+            color: #a78bfa;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .forgot-password:hover {
+            color: #c4b5fd;
+        }
+
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #2563eb
+            );
+
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+
+            transition: 0.3s;
+        }
+
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* REGISTER */
+
+        .register-text {
+            text-align: center;
+
+            margin-top: 28px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        .register-text a {
+            color: #a78bfa;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .register-text a:hover {
+            color: #c4b5fd;
+        }
+
+
+        /* HOME LINK */
+
+        .home-text {
+            text-align: center;
+
+            margin-top: 18px;
+
+            font-size: 14px;
+        }
+
+
+        .home-text a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+
+        .home-text a:hover {
+            color: white;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section,
+            .form-section {
+                padding: 45px 35px;
+            }
+
+            .logo {
+                margin-bottom: 30px;
+            }
+
+            .welcome-section h1 {
+                font-size: 38px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .welcome-section,
+            .form-section {
+                padding: 35px 25px;
+            }
+
+            .welcome-section h1 {
+                font-size: 32px;
+            }
+
+            .form-section h2 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-container">
+
+
+        <!-- LEFT SECTION -->
+
+        <div class="welcome-section">
+
+            <div class="logo">
+                Fin<span>Sight</span>
+            </div>
+
+
+            <h1>Welcome Back!</h1>
+
+
+            <p>
+                Login to FinSight and continue taking control of your
+                financial future.
+            </p>
+
+
+            <ul class="welcome-features">
+
+                <li>📊 View your financial dashboard</li>
+
+                <li>💰 Track your income and expenses</li>
+
+                <li>🎯 Manage your budgets and goals</li>
+
+                <li>📈 Get smarter financial insights</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="form-section">
+
+            <h2>Login to FinSight 🔐</h2>
+
+
+            <p class="subtitle">
+                Enter your account details to continue.
+            </p>
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <a href="{% url 'forgot_password' %}" class="forgot-password">
+                    Forgot Password?
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                >
+                    Login →
+                </button>
+
+            </form>
+
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+
+            </p>
+
+
+            <p class="home-text">
+
+                <a href="{% url 'home' %}">
+                    ← Back to Home
+                </a>
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

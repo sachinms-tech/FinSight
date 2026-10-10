@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Transaction | FinSight</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(7, 12, 30, 0.95),
+                    rgba(10, 16, 40, 0.98)
+                ),
+                url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, 0.14);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.35);
+        }
+
+
+        .brand {
+
+            text-align: center;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+
+        .brand span {
+
+            color: #a78bfa;
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            margin-bottom: 30px;
+
+            font-size: 15px;
+        }
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 11px;
+
+            border: 1px solid rgba(255, 255, 255, 0.13);
+
+            background: rgba(0, 0, 0, 0.25);
+
+            color: white;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 3px rgba(139, 92, 246, 0.15);
+        }
+
+
+        select option {
+
+            background: #111827;
+
+            color: white;
+        }
+
+
+        textarea {
+
+            resize: vertical;
+
+            min-height: 100px;
+        }
+
+
+        .button-row {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 10px;
+        }
+
+
+        .btn {
+
+            flex: 1;
+
+            padding: 14px;
+
+            border-radius: 11px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            border: none;
+        }
+
+
+        .update-btn {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+        }
+
+
+        .update-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.25);
+        }
+
+
+        .cancel-btn {
+
+            color: #cbd5e1;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+
+        .cancel-btn:hover {
+
+            background: rgba(255, 255, 255, 0.13);
+
+            transform: translateY(-2px);
+        }
+
+
+        .current-info {
+
+            padding: 15px;
+
+            margin-bottom: 25px;
+
+            border-radius: 12px;
+
+            background: rgba(124, 58, 237, 0.12);
+
+            border: 1px solid rgba(167, 139, 250, 0.20);
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+
+                padding: 25px 20px;
+            }
+
+
+            .button-row {
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <div class="brand">
+            Fin<span>Sight</span>
+        </div>
+
+
+        <div class="subtitle">
+            Update your financial transaction
+        </div>
+
+
+        <div class="current-info">
+
+            ✨ You're editing a transaction.
+
+            Update the details below and click
+            <strong>Save Changes</strong>.
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{% url 'edit_transaction' transaction.id %}"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label>
+                    Transaction Type
+                </label>
+
+                <select
+                    name="transaction_type"
+                    required
+                >
+
+                    <option
+                        value="income"
+                        {% if transaction.transaction_type == "income" %}
+                            selected
+                        {% endif %}
+                    >
+                        💰 Income
+                    </option>
+
+                    <option
+                        value="expense"
+                        {% if transaction.transaction_type == "expense" %}
+                            selected
+                        {% endif %}
+                    >
+                        💸 Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Amount
+                </label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    step="0.01"
+                    min="0"
+                    value="{{ transaction.amount }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Category
+                </label>
+
+                <select
+                    name="category"
+                    required
+                >
+
+                    <option
+                        value="salary"
+                        {% if transaction.category == "salary" %}selected{% endif %}
+                    >
+                        💼 Salary
+                    </option>
+
+                    <option
+                        value="freelance"
+                        {% if transaction.category == "freelance" %}selected{% endif %}
+                    >
+                        💻 Freelance
+                    </option>
+
+                    <option
+                        value="business"
+                        {% if transaction.category == "business" %}selected{% endif %}
+                    >
+                        🏢 Business
+                    </option>
+
+                    <option
+                        value="food"
+                        {% if transaction.category == "food" %}selected{% endif %}
+                    >
+                        🍔 Food
+                    </option>
+
+                    <option
+                        value="shopping"
+                        {% if transaction.category == "shopping" %}selected{% endif %}
+                    >
+                        🛒 Shopping
+                    </option>
+
+                    <option
+                        value="transport"
+                        {% if transaction.category == "transport" %}selected{% endif %}
+                    >
+                        🚗 Transport
+                    </option>
+
+                    <option
+                        value="bills"
+                        {% if transaction.category == "bills" %}selected{% endif %}
+                    >
+                        💡 Bills
+                    </option>
+
+                    <option
+                        value="education"
+                        {% if transaction.category == "education" %}selected{% endif %}
+                    >
+                        📚 Education
+                    </option>
+
+                    <option
+                        value="health"
+                        {% if transaction.category == "health" %}selected{% endif %}
+                    >
+                        ❤️ Health
+                    </option>
+
+                    <option
+                        value="entertainment"
+                        {% if transaction.category == "entertainment" %}selected{% endif %}
+                    >
+                        🎬 Entertainment
+                    </option>
+
+                    <option
+                        value="other"
+                        {% if transaction.category == "other" %}selected{% endif %}
+                    >
+                        📦 Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    placeholder="What was this transaction for?"
+                >{{ transaction.description }}</textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ transaction.date|date:'Y-m-d' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="button-row">
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="btn cancel-btn"
+                >
+                    ← Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn update-btn"
+                >
+                    ✨ Save Changes
+                </button>
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</body>
+
+</html>

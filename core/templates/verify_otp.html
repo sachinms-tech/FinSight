@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | FinSight</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(7, 12, 30, 0.90),
+                    rgba(10, 16, 40, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+
+        .otp-container {
+            width: 100%;
+            max-width: 480px;
+
+            padding: 50px 45px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.09);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+        }
+
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+
+            margin-bottom: 35px;
+        }
+
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+
+        .icon {
+            width: 80px;
+            height: 80px;
+
+            margin: auto;
+            margin-bottom: 25px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            font-size: 38px;
+
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #2563eb
+            );
+
+            box-shadow:
+                0 10px 35px
+                rgba(124, 58, 237, 0.45);
+        }
+
+
+        h1 {
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .description {
+            color: #94a3b8;
+
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+        }
+
+
+        .email {
+            color: #c4b5fd;
+            font-weight: bold;
+        }
+
+
+        /* OTP INPUT */
+
+        .otp-input {
+            width: 100%;
+
+            padding: 18px;
+
+            text-align: center;
+
+            font-size: 26px;
+
+            letter-spacing: 10px;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            outline: none;
+
+            margin-bottom: 25px;
+
+            transition: 0.3s;
+        }
+
+
+        .otp-input:focus {
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(139, 92, 246, 0.15);
+        }
+
+
+        /* BUTTON */
+
+        .verify-btn {
+            width: 100%;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #2563eb
+            );
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 10px 30px
+                rgba(124, 58, 237, 0.35);
+        }
+
+
+        .verify-btn:hover {
+            transform: translateY(-3px);
+        }
+
+
+        .resend {
+            margin-top: 25px;
+
+            font-size: 14px;
+
+            color: #94a3b8;
+        }
+
+
+        .resend a {
+            color: #a78bfa;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .back {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            color: #64748b;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .back:hover {
+            color: white;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 500px) {
+
+            .otp-container {
+                padding: 40px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="otp-container">
+
+
+        <div class="logo">
+            Fin<span>Sight</span>
+        </div>
+
+
+        <div class="icon">
+            🔐
+        </div>
+
+
+        <h1>Verify Your Account</h1>
+
+
+        <p class="description">
+
+            We've sent a verification code to your registered email.
+
+            <br><br>
+
+            Enter the 6-digit OTP to verify your account.
+
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="otp"
+                class="otp-input"
+                placeholder="000000"
+                maxlength="6"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="verify-btn"
+            >
+                Verify OTP →
+            </button>
+
+        </form>
+
+
+        <div class="resend">
+
+            Didn't receive the code?
+
+            <a href="#">
+                Resend OTP
+            </a>
+
+        </div>
+
+
+        <a href="/register/" class="back">
+            ← Back to Registration
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>

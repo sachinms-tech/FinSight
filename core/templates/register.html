@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FinSight</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(5, 10, 28, 0.88),
+                    rgba(8, 15, 35, 0.95)
+                ),
+                url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+
+            background: rgba(255, 255, 255, 0.10);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            border-radius: 25px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b6c2d9;
+
+            line-height: 1.6;
+
+            margin-bottom: 30px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #86efac;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 15px 16px;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            outline: none;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 3px rgba(139, 92, 246, 0.18);
+        }
+
+        .register-btn {
+            width: 100%;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+
+            box-shadow:
+                0 10px 30px rgba(124, 58, 237, 0.35);
+
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 15px 35px rgba(124, 58, 237, 0.45);
+        }
+
+        .login-text {
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #a78bfa;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            margin-left: 5px;
+        }
+
+        .login-text a:hover {
+            color: #c4b5fd;
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #94a3b8;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back-home:hover {
+            color: white;
+        }
+
+        @media (max-width: 550px) {
+
+            .register-container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="register-container">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            Fin<span>Sight</span>
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1>Create Your Account 🚀</h1>
+
+        <p class="subtitle">
+            Join FinSight and begin managing your financial
+            future with confidence.
+        </p>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                {% if message.tags == "error" %}
+
+                    <div class="message error-message">
+                        {{ message }}
+                    </div>
+
+                {% else %}
+
+                    <div class="message success-message">
+                        {{ message }}
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MOBILE -->
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <input
+                    type="tel"
+                    name="mobile"
+                    placeholder="Enter your mobile number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label>Create Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="register-btn">
+
+                Create Account →
+
+            </button>
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <p class="login-text">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+
+        <!-- HOME LINK -->
+
+        <a href="{% url 'home' %}" class="back-home">
+
+            ← Back to Home
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

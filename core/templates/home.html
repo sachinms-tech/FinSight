@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinSight | Smart Finance Analytics</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(7, 12, 30, 0.88),
+                    rgba(10, 16, 40, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 90%;
+            margin: 20px auto;
+            padding: 18px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e5e7eb;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        .login-btn {
+            padding: 11px 22px;
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+
+            color: white !important;
+
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 82vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 70px 10%;
+            gap: 60px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            background: rgba(124, 58, 237, 0.18);
+            border: 1px solid rgba(167, 139, 250, 0.4);
+
+            color: #c4b5fd;
+
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 62px;
+            line-height: 1.1;
+
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.8;
+
+            color: #cbd5e1;
+            margin-bottom: 35px;
+
+            max-width: 600px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            padding: 15px 28px;
+            border-radius: 12px;
+
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            padding: 15px 28px;
+            border-radius: 12px;
+
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            background: rgba(255, 255, 255, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ================= DASHBOARD PREVIEW ================= */
+
+        .dashboard-preview {
+            width: 460px;
+            padding: 28px;
+
+            border-radius: 24px;
+
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+
+            transition: 0.4s;
+        }
+
+        .dashboard-preview:hover {
+            transform: translateY(-10px);
+        }
+
+        .dashboard-preview h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .balance {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+
+            padding: 28px;
+            border-radius: 18px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
+        }
+
+        .balance p {
+            color: #e0e7ff;
+            margin-bottom: 10px;
+        }
+
+        .balance h2 {
+            font-size: 34px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-card {
+            flex: 1;
+
+            padding: 20px;
+            border-radius: 16px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+
+        .stat-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .income {
+            color: #4ade80;
+            font-size: 20px;
+
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .expense {
+            color: #fb7185;
+            font-size: 20px;
+
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            padding: 100px 10%;
+            text-align: center;
+
+            background: linear-gradient(
+                rgba(10, 16, 40, 0.96),
+                rgba(15, 23, 42, 0.98)
+            );
+        }
+
+        .features h2 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .features > p {
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 55px;
+        }
+
+        .feature-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            padding: 38px 28px;
+            text-align: left;
+
+            border-radius: 22px;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            border: 1px solid rgba(255, 255, 255, 0.10);
+
+            transition: 0.35s;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+
+            background: rgba(124, 58, 237, 0.12);
+
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            padding: 90px 10%;
+            text-align: center;
+
+            background: #0b1124;
+        }
+
+        .about h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+
+            color: #94a3b8;
+            line-height: 1.8;
+
+            font-size: 17px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            padding: 35px;
+            text-align: center;
+
+            background: #070b18;
+        }
+
+        footer h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+
+            color: #a78bfa;
+        }
+
+        footer p {
+            color: #64748b;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            nav {
+                width: 94%;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+
+                padding: 70px 7%;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .dashboard-preview {
+                width: 100%;
+                max-width: 460px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 45px;
+            }
+
+            .features h2,
+            .about h2 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            Fin<span>Sight</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#about">About</a>
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✨ Smart Personal Finance Management
+            </div>
+
+            <h1>
+                Take Control of Your
+                <span>Financial Future.</span>
+            </h1>
+
+            <p>
+                FinSight helps you track income, manage expenses,
+                understand your spending habits, and make smarter
+                financial decisions with powerful analytics.
+            </p>
+
+            <div class="buttons">
+
+                <!-- WORKING REGISTER LINK -->
+
+                <a href="{% url 'register' %}" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <!-- FEATURES SECTION -->
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD PREVIEW -->
+
+        <div class="dashboard-preview">
+
+            <h3>📊 Financial Overview</h3>
+
+            <div class="balance">
+
+                <p>Total Balance</p>
+
+                <h2>₹ 45,800</h2>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <p>💰 Income</p>
+
+                    <div class="income">
+                        + ₹ 60,000
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>💳 Expenses</p>
+
+                    <div class="expense">
+                        - ₹ 14,200
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+
+        <h2>Everything You Need to Master Your Money</h2>
+
+        <p>
+            Powerful financial tools designed to help you understand,
+            manage, and improve your finances.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="icon">💰</div>
+
+                <h3>Track Every Transaction</h3>
+
+                <p>
+                    Easily record your income and expenses and stay
+                    updated with your complete financial activity.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">📊</div>
+
+                <h3>Smart Analytics</h3>
+
+                <p>
+                    Discover spending patterns and gain meaningful
+                    insights through beautiful financial analytics.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="icon">🎯</div>
+
+                <h3>Budget With Confidence</h3>
+
+                <p>
+                    Set financial budgets, track your progress,
+                    and take control of your financial goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <h2>Why Choose FinSight?</h2>
+
+        <p>
+            FinSight is designed to make personal finance simple,
+            clear, and intelligent. Track your money, understand
+            your habits, and make better financial decisions from
+            one beautiful dashboard.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>FinSight</h3>
+
+        <p>
+            Smart Finance. Better Decisions. Brighter Future.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
