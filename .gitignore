@@ -11,3 +11,5 @@ db.sqlite3
 staticfiles/
 media/
 .DS_Store
+.vscode/venv_old/
+.vscode/
